@@ -7,7 +7,6 @@ void main() {
   runApp(const TaavoniApp());
 }
 
-// پالت رنگی شیک سازمانی
 class AppColors {
   static const Color primaryGreen = Color(0xFF0B6E4F);
   static const Color darkEmerald = Color(0xFF074A35);
@@ -17,7 +16,6 @@ class AppColors {
   static const Color textDark = Color(0xFF1E293B);
 }
 
-// مدل داده عضو
 class Member {
   String id;
   String fullName;
@@ -26,8 +24,8 @@ class Member {
   String address;
   String postalCode;
   String birthDate;
-  double initialCapital; // سرمایه آورده
-  double cashbackEarned; // کش‌بک کسب شده
+  double initialCapital;
+  double cashbackEarned;
   String joinDate;
   bool isApproved;
 
@@ -48,21 +46,20 @@ class Member {
   double get totalCapital => initialCapital + cashbackEarned;
 }
 
-// مدل داده فروشنده
 class Vendor {
-  String id; // کد فروشگاه (برای اسکن یا ورود دستی)
+  String id;
   String storeName;
   String ownerName;
-  String guild; // صنف
+  String guild;
   String nationalId;
   String phone;
   String address;
   String postalCode;
   String birthDate;
-  double initialCapital; // آورده اولیه
-  double vendorCashbackShare; // سهم کش‌بک فروشنده در صندوق
-  double buyerCashbackPercent; // درصد کش‌بک خریدار
-  double vendorCashbackPercent; // درصد کش‌بک فروشنده
+  double initialCapital;
+  double vendorCashbackShare;
+  double buyerCashbackPercent;
+  double vendorCashbackPercent;
   String joinDate;
 
   Vendor({
@@ -83,7 +80,6 @@ class Vendor {
   });
 }
 
-// مخزن داده‌های نمونه در حافظه برنامه
 class AppRepository {
   static List<Member> members = [
     Member(
@@ -91,7 +87,7 @@ class AppRepository {
       fullName: 'علی رضایی',
       nationalId: '2291234567',
       phone: '09171112233',
-      address: 'شیراز، معالی‌آباد، کوچه ۱۰',
+      address: 'معالی‌آباد، کوچه ۱۰',
       postalCode: '7188811111',
       birthDate: '1368/05/12',
       initialCapital: 15000000,
@@ -104,7 +100,7 @@ class AppRepository {
       fullName: 'سارا محمدی',
       nationalId: '2289876543',
       phone: '09174445566',
-      address: 'شیراز، ستارخان، پلاک ۴۲',
+      address: 'ستارخان، پلاک ۴۲',
       postalCode: '7177722222',
       birthDate: '1372/11/20',
       initialCapital: 25000000,
@@ -117,13 +113,13 @@ class AppRepository {
       fullName: 'امیرحسین کریمی',
       nationalId: '2295556677',
       phone: '09178889900',
-      address: 'شیراز، فرهنگ‌شهر',
+      address: 'فرهنگ‌شهر',
       postalCode: '7166633333',
       birthDate: '1375/02/15',
       initialCapital: 10000000,
       cashbackEarned: 0,
       joinDate: '1405/09/18',
-      isApproved: false, // در انتظار تایید مدیر
+      isApproved: false,
     ),
   ];
 
@@ -135,7 +131,7 @@ class AppRepository {
       guild: 'مواد غذایی و پروتئینی',
       nationalId: '2293334455',
       phone: '09173004050',
-      address: 'شیراز، بلوار چمران',
+      address: 'بلوار چمران',
       postalCode: '7194612345',
       birthDate: '1362/04/10',
       initialCapital: 50000000,
@@ -151,7 +147,7 @@ class AppRepository {
       guild: 'پوشاک',
       nationalId: '2281122334',
       phone: '09176007080',
-      address: 'شیراز، خیابان عفیف‌آباد',
+      address: 'خیابان عفیف‌آباد',
       postalCode: '7183654321',
       birthDate: '1370/07/07',
       initialCapital: 30000000,
@@ -167,7 +163,6 @@ class AppRepository {
     return '${formatter.format(amount.round())} تومان';
   }
 }
-
 class TaavoniApp extends StatelessWidget {
   const TaavoniApp({super.key});
 
@@ -229,9 +224,6 @@ class TaavoniApp extends StatelessWidget {
   }
 }
 
-// ==========================================
-// صفحه ۱: انتخاب نقش ورود (مدیر / عضو / فروشنده)
-// ==========================================
 class RoleSelectionScreen extends StatelessWidget {
   const RoleSelectionScreen({super.key});
 
@@ -388,10 +380,6 @@ class RoleSelectionScreen extends StatelessWidget {
     );
   }
 }
-
-// ==========================================
-// صفحه ۲: پنل اصلی مدیر (دارای ۳ تب: داشبورد، اعضا، فروشندگان)
-// ==========================================
 class AdminMainScreen extends StatefulWidget {
   const AdminMainScreen({super.key});
 
@@ -420,7 +408,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
             icon: const Icon(Icons.logout),
             tooltip: 'تغییر نقش',
             onPressed: () => Navigator.pop(context),
-          )
+          ),
         ],
       ),
       body: pages[_selectedIndex],
@@ -451,7 +439,6 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
   }
 }
 
-// --- تب داشبورد مدیر ---
 class AdminDashboardTab extends StatelessWidget {
   final VoidCallback onRefresh;
   const AdminDashboardTab({super.key, required this.onRefresh});
@@ -461,27 +448,25 @@ class AdminDashboardTab extends StatelessWidget {
     final approvedMembers = AppRepository.members.where((m) => m.isApproved).toList();
     final pendingCount = AppRepository.members.where((m) => !m.isApproved).length;
 
-    double totalMemberInitial =
-        approvedMembers.fold(0, (sum, m) => sum + m.initialCapital);
-    double totalVendorInitial =
-        AppRepository.vendors.fold(0, (sum, v) => sum + v.initialCapital);
-    double totalInitialCapital = totalMemberInitial + totalVendorInitial;
+    final double totalMemberInitial =
+        approvedMembers.fold(0.0, (sum, m) => sum + m.initialCapital);
+    final double totalVendorInitial =
+        AppRepository.vendors.fold(0.0, (sum, v) => sum + v.initialCapital);
+    final double totalInitialCapital = totalMemberInitial + totalVendorInitial;
 
-    double totalMemberCashback =
-        approvedMembers.fold(0, (sum, m) => sum + m.cashbackEarned);
-    double totalVendorCashback =
-        AppRepository.vendors.fold(0, (sum, v) => sum + v.vendorCashbackShare);
-    double totalCashback = totalMemberCashback + totalVendorCashback;
+    final double totalMemberCashback =
+        approvedMembers.fold(0.0, (sum, m) => sum + m.cashbackEarned);
+    final double totalVendorCashback =
+        AppRepository.vendors.fold(0.0, (sum, v) => sum + v.vendorCashbackShare);
+    final double totalCashback = totalMemberCashback + totalVendorCashback;
 
-    // سرمایه کل شرکت = کش‌بک کل + سرمایه آورده
-    double grandTotalCapital = totalCashback + totalInitialCapital;
+    final double grandTotalCapital = totalCashback + totalInitialCapital;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // کارت ویژه سرمایه کل شرکت
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
@@ -495,7 +480,7 @@ class AdminDashboardTab extends StatelessWidget {
                   color: AppColors.primaryGreen.withOpacity(0.3),
                   blurRadius: 12,
                   offset: const Offset(0, 6),
-                )
+                ),
               ],
             ),
             child: Column(
@@ -536,8 +521,6 @@ class AdminDashboardTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-
-          // کارت‌های آمار ۲ ستونه
           GridView.count(
             crossAxisCount: 2,
             shrinkWrap: true,
@@ -612,7 +595,7 @@ class AdminDashboardTab extends StatelessWidget {
                   ),
                 ),
               ),
-                         Icon(icon, color: color, size: 22),
+              Icon(icon, color: color, size: 22),
             ],
           ),
           Text(
@@ -632,7 +615,6 @@ class AdminDashboardTab extends StatelessWidget {
     );
   }
 }
-
 class AdminMembersTab extends StatefulWidget {
   final VoidCallback onRefresh;
   const AdminMembersTab({super.key, required this.onRefresh});
@@ -1093,7 +1075,6 @@ class _RegistrationFormScreenState extends State<RegistrationFormScreen> {
     );
   }
 }
-
 class MemberDashboardScreen extends StatefulWidget {
   const MemberDashboardScreen({super.key});
 
@@ -1149,6 +1130,8 @@ class _MemberDashboardScreenState extends State<MemberDashboardScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
+                      Column(
+                        children: [
                           const Text(
                             'سرمایه آورده',
                             style: TextStyle(color: Colors.white70, fontSize: 12),
